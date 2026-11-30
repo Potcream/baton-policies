@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baton — Documentation</title><style>
+:root{--bg:#fbfbf9;--fg:#1c2330;--muted:#5c6675;--line:#dfe3e8;--accent:#0b5fa5}
+@media (prefers-color-scheme:dark){:root{--bg:#14181f;--fg:#e6e9ee;--muted:#9aa4b2;--line:#2b323d;--accent:#7db8ee}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1rem 4rem}
+nav{max-width:46rem;margin:0 auto;padding:1rem;border-bottom:1px solid var(--line);display:flex;gap:1rem;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none}nav a[aria-current]{color:var(--fg);font-weight:600}
+a{color:var(--accent)}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 .25rem}
+h2{font-size:1.15rem;margin:2.2rem 0 .5rem}
+.meta{color:var(--muted);margin:0 0 1.5rem}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+code{font-size:.92em}
+</style></head><body>
+<nav><a href="index.html">Baton</a><a href="docs.html" aria-current="page">Documentation</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<main>
+
+<h1>Documentation</h1>
+<p class="meta">Baton Handover for Confluence and Jira</p>
+<h2>Requirements</h2>
+<ul>
+<li>Confluence Cloud (required). Jira Cloud on the same site is optional; without it Baton builds a Confluence-only handover and says so on screen.</li>
+<li>Rovo, for the Baton Handover agent. The handover page works without Rovo.</li>
+<li>A site administrator to install the app and approve its permissions.</li>
+</ul>
+<h2>Install</h2>
+<ol>
+<li>Open the Baton installation link supplied by the publisher and install Baton into Confluence. If the site has Jira, connect Baton to Jira as well so that issues and comments are included.</li>
+<li>Review the permissions listed below and approve them.</li>
+<li>The first time each person opens Baton, Atlassian asks them to allow access with their own account. Baton reads with that person's permissions.</li>
+</ol>
+<h2>Build a handover</h2>
+<ol>
+<li>In Confluence open <strong>Apps → Baton</strong>.</li>
+<li>Start a handover for an account. Baton reads that person's issues, comments and pages and shows six sections: work areas, work in progress, open promises, decisions, contacts and documents. Each section shows at most 15 sentences as written, each with a link to its source.</li>
+<li>The completeness score shows five checks and every remaining gap, with a link to the place to fix it.</li>
+</ol>
+<p>On a new site there is nothing to hand over yet. Select <strong>Load sample data</strong>, choose a Jira project and a Confluence space, and confirm. Baton adds a small fictional handover (4 issues, 9 comments, 3 pages) titled <code>[Baton sample]</code>. <strong>Remove sample data</strong> takes it out again.</p>
+<h2>Review and sign-off</h2>
+<p>Only the departing person can confirm items, add notes and finalize their handover. Notes are attached to the source sentence. A Jira administrator can reset a review.</p>
+<h2>Promises and follow-up tasks</h2>
+<p>Baton finds promises the person made in Jira comments and drops those a later comment closed. A promise with no clear owner is flagged. From an open promise you can create one Jira task that links back to the comment. Baton asks for confirmation first and will not create the same task twice.</p>
+<h2>Decisions and conflicts</h2>
+<p>Decision statements from comments, pages and decision tables are listed with their written reasons. Baton warns when a Confluence decision record disagrees with a newer decision in Jira on the same topic.</p>
+<h2>The Baton Handover agent (Rovo)</h2>
+<p>In Rovo chat choose <strong>Baton Handover</strong>. Examples: "Build a handover pack for my account", "Find my open commitments", "Why was the supplier change deferred?". The agent answers from the recorded evidence and cites the links. It can also propose a category for sentences the rules could not classify. A proposal enters the handover and the score only after a person accepts it. The agent asks for confirmation before it creates anything.</p>
+<h2>MCP</h2>
+<p>The same eight actions are exposed through the Atlassian MCP server for MCP clients. An administrator enables the tools for Baton under connected apps, and each user authorizes with their own Atlassian account. Calls run with that user's permissions.</p>
+<h2>Jira issue panel</h2>
+<p>On a Jira issue, the <strong>Baton evidence</strong> panel lists the decisions and open promises found on that issue.</p>
+<h2>Languages</h2>
+<p>English and Korean. Baton follows the user's Atlassian language and has a per-user switch. Source text is never translated.</p>
+<h2>Permissions</h2>
+<table>
+<tr><th>Scope</th><th>Why</th></tr>
+<tr><td><code>read:jira-work</code></td><td>Read the person's issues, comments and change history</td></tr>
+<tr><td><code>write:jira-work</code></td><td>Create a confirmed follow-up task; create or close sample issues</td></tr>
+<tr><td><code>search:confluence</code>, <code>read:page:confluence</code></td><td>Find and read the person's pages</td></tr>
+<tr><td><code>write:page:confluence</code></td><td>Create the handover draft (links only) and sample pages after confirmation</td></tr>
+<tr><td><code>delete:page:confluence</code></td><td>Remove the sample pages Baton itself created</td></tr>
+<tr><td><code>read:graph:user:atlassian</code>, <code>read:graph:issue:jira</code></td><td>Cross-check assigned work in the Teamwork Graph</td></tr>
+<tr><td><code>storage:app</code></td><td>Keep review state and related records in Forge storage</td></tr>
+</table>
+<h2>Limits</h2>
+<ul>
+<li>Baton works from sentence shapes, authorship, mentions and Jira history. It can miss items and include items that do not belong, so a person must review the result.</li>
+<li>It reads what the viewing person can open. Two people may see different handovers for the same account.</li>
+<li>Each section shows at most 15 lines.</li>
+</ul>
+<h2>Uninstall</h2>
+<p>Remove sample data first if you loaded it, then uninstall the app from connected apps. See the <a href="privacy.html">privacy policy</a> for what happens to stored records.</p>
+</main></body></html>

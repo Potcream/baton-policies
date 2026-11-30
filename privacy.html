@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baton — Privacy policy</title><style>
+:root{--bg:#fbfbf9;--fg:#1c2330;--muted:#5c6675;--line:#dfe3e8;--accent:#0b5fa5}
+@media (prefers-color-scheme:dark){:root{--bg:#14181f;--fg:#e6e9ee;--muted:#9aa4b2;--line:#2b323d;--accent:#7db8ee}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1rem 4rem}
+nav{max-width:46rem;margin:0 auto;padding:1rem;border-bottom:1px solid var(--line);display:flex;gap:1rem;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none}nav a[aria-current]{color:var(--fg);font-weight:600}
+a{color:var(--accent)}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 .25rem}
+h2{font-size:1.15rem;margin:2.2rem 0 .5rem}
+.meta{color:var(--muted);margin:0 0 1.5rem}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+code{font-size:.92em}
+</style></head><body>
+<nav><a href="index.html">Baton</a><a href="docs.html">Documentation</a><a href="support.html">Support</a><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Terms</a></nav>
+<main>
+
+<h1>Privacy policy</h1>
+<p class="meta">Baton Handover for Confluence and Jira · Effective 30 November 2026 · Publisher: Potcream</p>
+<h2>Summary</h2>
+<p>Baton runs entirely on Atlassian Forge inside your Atlassian cloud site. The publisher operates no server for Baton and does not receive, see or store your Jira or Confluence content. Baton sends no data to any service outside Atlassian.</p>
+<h2>What Baton reads</h2>
+<p>When someone opens Baton or asks the Baton agent a question, the app reads, with that person's own Atlassian permissions:</p>
+<ul>
+<li>Jira issues, comments and change history related to the account being handed over (when Jira is connected);</li>
+<li>Confluence pages written or edited by that account;</li>
+<li>work items linked to that account in the Atlassian Teamwork Graph;</li>
+<li>the Atlassian account ID and display name of the people involved.</li>
+</ul>
+<p>Baton cannot show a person content they could not open themselves in Jira or Confluence. The handover is rebuilt from these sources each time it is viewed and is not stored by Baton.</p>
+<h2>What Baton stores</h2>
+<p>Baton stores the following in Forge hosted storage, which Atlassian operates:</p>
+<table>
+<tr><th>Record</th><th>Contents</th></tr>
+<tr><td>Review state</td><td>Which items the departing person confirmed, their notes (up to 500 characters per item and 1,000 for the closing note) and timestamps</td></tr>
+<tr><td>Accepted suggestions</td><td>For each Rovo suggestion a person accepted: an item ID, a category, two yes/no flags, the link to the source, a confidence level and a one-line reason (up to 300 characters)</td></tr>
+<tr><td>Follow-up reservations</td><td>A marker and the key of the Jira task Baton created, so the same task is not created twice</td></tr>
+<tr><td>Sample data records</td><td>The IDs and links of sample issues and pages Baton created, so they can be removed</td></tr>
+<tr><td>Language preference</td><td>The interface language a person chose</td></tr>
+</table>
+<p>Storage keys are derived from a one-way hash of the account ID or of the source reference.</p>
+<h2>Personal data</h2>
+<p>Baton stores personal data. Review state, accepted suggestions, sample data records and the language preference are each linked to one Atlassian account. Notes and reasons are written by people and can mention other people. These records are kept for longer than 24 hours, as described under retention below. They stay in Forge hosted storage inside Atlassian and are not copied to any system of the publisher.</p>
+<h2>What Baton writes to your site</h2>
+<p>Only after an explicit confirmation on screen or in the agent conversation, Baton can create a Jira follow-up task, create a Confluence draft page containing links to the evidence, and create or remove its own sample issues and pages.</p>
+<h2>Rovo</h2>
+<p>The Baton Handover agent runs in Atlassian Rovo. When a person asks the agent to answer a question or to review unclassified sentences, the relevant sentences and links are passed to Rovo within your Atlassian site. Rovo is an Atlassian service governed by Atlassian's terms and privacy policy. Baton does not call any other AI service.</p>
+<h2>Sharing and transfers</h2>
+<p>Baton shares no data with third parties and has no sub-processors. The publisher does not transfer customer data anywhere, because the publisher never receives it.</p>
+<h2>Logs</h2>
+<p>Baton writes technical log lines to Forge logging, such as the number of records an action returned or the message of a failed platform request. Baton does not log issue, comment or page text.</p>
+<h2>Retention and deletion</h2>
+<p>Stored records remain until they are replaced or removed in the app, or until the app is uninstalled. A Jira administrator can reset a person's review record in the app. After uninstall, data in Forge hosted storage is deleted by Atlassian under its Forge data retention rules. The publisher keeps no copy.</p>
+<h2>Your requests</h2>
+<p>Because the publisher holds no customer data, requests to access, correct or erase personal data are handled by your organization's Atlassian administrators and by Atlassian. In the app, a person can change their own notes, a Jira administrator can reset a person's review record, and <em>Remove sample data</em> removes the sample records. Uninstalling the app removes all of its stored records as described above. If you write to us at <a href="mailto:wnsdud955573@gmail.com">wnsdud955573@gmail.com</a>, we will help you identify which Baton records exist in your site and how to remove them.</p>
+<h2>Support messages</h2>
+<p>If you email us for support, we receive your email address and whatever you include in the message. We use it only to answer you and delete the correspondence when it is no longer needed. Please do not send confidential content.</p>
+<h2>Changes</h2>
+<p>We will post changes on this page and update the effective date.</p>
+<h2>Contact</h2>
+<p>Potcream · <a href="mailto:wnsdud955573@gmail.com">wnsdud955573@gmail.com</a></p>
+</main></body></html>

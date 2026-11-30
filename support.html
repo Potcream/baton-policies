@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baton — Support</title><style>
+:root{--bg:#fbfbf9;--fg:#1c2330;--muted:#5c6675;--line:#dfe3e8;--accent:#0b5fa5}
+@media (prefers-color-scheme:dark){:root{--bg:#14181f;--fg:#e6e9ee;--muted:#9aa4b2;--line:#2b323d;--accent:#7db8ee}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1rem 4rem}
+nav{max-width:46rem;margin:0 auto;padding:1rem;border-bottom:1px solid var(--line);display:flex;gap:1rem;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none}nav a[aria-current]{color:var(--fg);font-weight:600}
+a{color:var(--accent)}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 .25rem}
+h2{font-size:1.15rem;margin:2.2rem 0 .5rem}
+.meta{color:var(--muted);margin:0 0 1.5rem}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+code{font-size:.92em}
+</style></head><body>
+<nav><a href="index.html">Baton</a><a href="docs.html">Documentation</a><a href="support.html" aria-current="page">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<main>
+
+<h1>Support</h1>
+<p class="meta">Baton Handover for Confluence and Jira</p>
+<p>Email <strong><a href="mailto:wnsdud955573@gmail.com">wnsdud955573@gmail.com</a></strong>. Baton is a free app maintained by one developer, so replies are best-effort. Support is available in English and Korean.</p>
+<h2>What to include</h2>
+<ul>
+<li>What you did and what you expected to see.</li>
+<li>The message shown on screen, if any.</li>
+<li>Whether Jira is connected to the same site, and whether Rovo is enabled.</li>
+<li>The app version shown in <em>Admin → Connected apps</em>.</li>
+</ul>
+<p>Please do not send issue text, page content or screenshots that contain confidential information. We cannot see your site.</p>
+<h2>Before you write</h2>
+<table>
+<tr><th>You see</th><th>Likely cause</th></tr>
+<tr><td>A notice that Jira is not connected or not readable</td><td>Jira is not installed on the site, or your account has no Jira access. Baton then builds the handover from Confluence pages only.</td></tr>
+<tr><td>An empty handover on a new site</td><td>There is nothing to hand over yet. Use <em>Load sample data</em> on the start page to see a complete example, and <em>Remove sample data</em> to take it out.</td></tr>
+<tr><td>You cannot confirm or finalize items</td><td>Only the departing person can review their own handover.</td></tr>
+<tr><td>The agent says the Graph is unavailable</td><td>The Teamwork Graph is not enabled for the site or your account. The handover still works without it.</td></tr>
+</table>
+<h2 id="security">Security</h2>
+<p>Report a suspected vulnerability to <strong><a href="mailto:wnsdud955573@gmail.com">wnsdud955573@gmail.com</a></strong>. Please include steps to reproduce and do not include customer data. Baton runs entirely on Atlassian Forge, has no servers of its own and sends no data outside Atlassian. Reads run with the permissions of the person using the app.</p>
+</main></body></html>
